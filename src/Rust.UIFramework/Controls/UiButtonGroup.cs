@@ -21,8 +21,8 @@ public class UiButtonGroup : BaseUiControl
     public static UiButtonGroup Create(BaseUiBuilder builder, in UiReference parent, in UiPosition pos, in UiOffset offset, List<ButtonGroupData> buttons, int textSize, UiColor textColor, UiColor buttonColor, UiColor activeButtonColor)
     {
         UiButtonGroup control = CreateControl<UiButtonGroup>(builder);
-        var section = builder.Section(parent, pos, offset);
-        control.Layout = builder.DirectionalLayout(section, LayoutDirection.Horizontal);
+        UiSection section = builder.Section(parent, pos, offset);
+        control.Layout = builder.DirectionalLayout(section, LayoutDirection.Horizontal, childControlWidth: true, childControlHeight: true, childScaleWidth: true, childScaleHeight: true);
         
         for (int i = 0; i < buttons.Count; i++)
         {
